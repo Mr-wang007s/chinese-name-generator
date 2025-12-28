@@ -1,0 +1,244 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  
+  /* 五行颜色 */
+  --color-wuxing-metal: var(--wuxing-metal);
+  --color-wuxing-wood: var(--wuxing-wood);
+  --color-wuxing-water: var(--wuxing-water);
+  --color-wuxing-fire: var(--wuxing-fire);
+  --color-wuxing-earth: var(--wuxing-earth);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* 新中式配色 - 暖色调 */
+  --background: oklch(0.98 0.01 60);
+  --foreground: oklch(0.2 0.02 30);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 30);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.02 30);
+  /* 主色调 - 中国红/赭石色 */
+  --primary: oklch(0.45 0.15 25);
+  --primary-foreground: oklch(0.98 0.01 60);
+  /* 次要色 - 米色/象牙白 */
+  --secondary: oklch(0.95 0.02 80);
+  --secondary-foreground: oklch(0.3 0.03 30);
+  --muted: oklch(0.94 0.01 70);
+  --muted-foreground: oklch(0.5 0.02 30);
+  /* 强调色 - 金色 */
+  --accent: oklch(0.75 0.12 85);
+  --accent-foreground: oklch(0.25 0.03 30);
+  --destructive: oklch(0.55 0.22 25);
+  --border: oklch(0.88 0.02 70);
+  --input: oklch(0.92 0.01 70);
+  --ring: oklch(0.45 0.15 25);
+  /* 图表颜色 */
+  --chart-1: oklch(0.55 0.18 25);
+  --chart-2: oklch(0.65 0.12 145);
+  --chart-3: oklch(0.55 0.15 250);
+  --chart-4: oklch(0.7 0.15 55);
+  --chart-5: oklch(0.6 0.1 35);
+  /* 侧边栏 */
+  --sidebar: oklch(0.96 0.01 60);
+  --sidebar-foreground: oklch(0.2 0.02 30);
+  --sidebar-primary: oklch(0.45 0.15 25);
+  --sidebar-primary-foreground: oklch(0.98 0.01 60);
+  --sidebar-accent: oklch(0.92 0.02 70);
+  --sidebar-accent-foreground: oklch(0.25 0.03 30);
+  --sidebar-border: oklch(0.88 0.02 70);
+  --sidebar-ring: oklch(0.45 0.15 25);
+  /* 五行颜色 */
+  --wuxing-metal: oklch(0.75 0.02 250);
+  --wuxing-wood: oklch(0.55 0.15 145);
+  --wuxing-water: oklch(0.5 0.15 250);
+  --wuxing-fire: oklch(0.55 0.2 25);
+  --wuxing-earth: oklch(0.6 0.12 55);
+}
+
+.dark {
+  --background: oklch(0.15 0.02 30);
+  --foreground: oklch(0.95 0.01 60);
+  --card: oklch(0.2 0.02 30);
+  --card-foreground: oklch(0.95 0.01 60);
+  --popover: oklch(0.2 0.02 30);
+  --popover-foreground: oklch(0.95 0.01 60);
+  --primary: oklch(0.65 0.15 25);
+  --primary-foreground: oklch(0.15 0.02 30);
+  --secondary: oklch(0.25 0.02 30);
+  --secondary-foreground: oklch(0.9 0.01 60);
+  --muted: oklch(0.25 0.02 30);
+  --muted-foreground: oklch(0.65 0.02 60);
+  --accent: oklch(0.65 0.12 85);
+  --accent-foreground: oklch(0.15 0.02 30);
+  --destructive: oklch(0.6 0.2 25);
+  --border: oklch(0.3 0.02 30);
+  --input: oklch(0.25 0.02 30);
+  --ring: oklch(0.65 0.15 25);
+  --chart-1: oklch(0.65 0.18 25);
+  --chart-2: oklch(0.7 0.12 145);
+  --chart-3: oklch(0.6 0.15 250);
+  --chart-4: oklch(0.75 0.15 55);
+  --chart-5: oklch(0.65 0.1 35);
+  --sidebar: oklch(0.18 0.02 30);
+  --sidebar-foreground: oklch(0.95 0.01 60);
+  --sidebar-primary: oklch(0.65 0.15 25);
+  --sidebar-primary-foreground: oklch(0.15 0.02 30);
+  --sidebar-accent: oklch(0.25 0.02 30);
+  --sidebar-accent-foreground: oklch(0.9 0.01 60);
+  --sidebar-border: oklch(0.3 0.02 30);
+  --sidebar-ring: oklch(0.65 0.15 25);
+  /* 五行颜色 - 暗色模式 */
+  --wuxing-metal: oklch(0.8 0.02 250);
+  --wuxing-wood: oklch(0.65 0.15 145);
+  --wuxing-water: oklch(0.6 0.15 250);
+  --wuxing-fire: oklch(0.65 0.2 25);
+  --wuxing-earth: oklch(0.7 0.12 55);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  }
+}
+
+/* 自定义动画 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ink-spread {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-ink-spread {
+  animation: ink-spread 0.6s ease-out forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    oklch(0.9 0.02 70 / 0.5) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* 水墨风格背景 */
+.ink-bg {
+  background-image: 
+    radial-gradient(ellipse at 20% 30%, oklch(0.45 0.08 25 / 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, oklch(0.5 0.06 145 / 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, oklch(0.6 0.04 85 / 0.04) 0%, transparent 70%);
+}
+
+/* 卡片悬浮效果 */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px -12px oklch(0.3 0.05 30 / 0.2);
+}
+
+/* 五行标签颜色 */
+.wuxing-metal {
+  background-color: var(--wuxing-metal);
+  color: white;
+}
+
+.wuxing-wood {
+  background-color: var(--wuxing-wood);
+  color: white;
+}
+
+.wuxing-water {
+  background-color: var(--wuxing-water);
+  color: white;
+}
+
+.wuxing-fire {
+  background-color: var(--wuxing-fire);
+  color: white;
+}
+
+.wuxing-earth {
+  background-color: var(--wuxing-earth);
+  color: white;
+}
